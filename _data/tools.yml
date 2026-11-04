@@ -63,6 +63,13 @@
   repo: VeraPancaldiLab/mosna
   paper: https://doi.org/10.1016/j.mcpro.2026.101536
 
+- name: MOSNA GUI
+  category: Spatial networks
+  logo: mosna.png
+  language: Rust
+  description: Graphical interface for tysserand and MOSNA to build spatial cell networks, compute assortativity and run niche analysis without coding.
+  repo: VeraPancaldiLab/MOSNA_GUI
+
 - name: GARDEN-NET
   category: Genome architecture
   logo: garden-net.png

@@ -163,6 +163,7 @@ main > .section:nth-of-type(even) { background: var(--background); }
 .lang-r { background: #198ce7; }
 .lang-python { background: #f1c232; }
 .lang-typescript { background: #3178c6; }
+.lang-rust { background: #dea584; }
 
 .tool-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
 .tool {
