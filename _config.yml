@@ -17,6 +17,8 @@ crct: https://www.crct-inserm.fr/en/netbio2_en/
 nav:
   - title: Research
     url: /research/
+  - title: Projects
+    url: /projects/
   - title: Tools
     url: /tools/
   - title: Team

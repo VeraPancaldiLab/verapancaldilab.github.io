@@ -1,0 +1,40 @@
+# Research projects of the team (code of papers and models). Source: github.com/VeraPancaldiLab
+# Software packages go in tools.yml instead.
+# category: short topic label shown above the name
+# figure:   image in assets/images/papers/ (omit for none)
+# paper:    link to the related publication (optional)
+# site:     project website (optional)
+
+- name: LungPredict
+  category: Lung cancer
+  figure: 10-3389-fimmu-2024-1394965.jpg
+  description: Profiling the non-small-cell lung cancer microenvironment from transcriptomics to uncover immune infiltration patterns across disease stages.
+  repo: VeraPancaldiLab/LungPredict1_paper
+  paper: https://doi.org/10.3389/fimmu.2024.1394965
+
+- name: DC spatial organization
+  category: Lung cancer
+  figure: 10-64898-2026-05-04-720587.jpg
+  description: Spatial organisation of dendritic-cell subsets in non-small-cell lung cancer, and how it shapes the tumour microenvironment and the response to immunotherapy.
+  repo: VeraPancaldiLab/LungPredict_DC_paper
+  paper: https://doi.org/10.64898/2026.05.04.720587
+
+- name: Time series GRN inference in CLL
+  category: Leukaemia
+  figure: 10-1038-s41540-025-00645-4.jpg
+  description: Time-series RNA-seq and data-driven gene regulatory network inference reveal dynamic cell phenotypes in chronic lymphocytic leukaemia models.
+  repo: VeraPancaldiLab/CLL_GRN_paper
+  paper: https://doi.org/10.1038/s41540-025-00645-4
+
+- name: Agent-based model of NLCs in CLL
+  category: Agent-based modelling
+  figure: 10-1016-j-isci-2023-106897.jpg
+  description: Agent-based model of monocyte differentiation into tumour-associated macrophages (nurse-like cells) in contact with chronic lymphocytic leukaemia cells.
+  repo: VeraPancaldiLab/Agent-Based-Model-of-NLC-in-CLL
+  paper: https://doi.org/10.1016/j.isci.2023.106897
+
+- name: TICIMEL project
+  category: Melanoma
+  description: Single-cell, bulk RNA-seq and cytometry analyses showing that TNF blockade with certolizumab improves anti-PD-1 and anti-CTLA-4 combination therapy in melanoma.
+  repo: VeraPancaldiLab/TICIMEL_MLNF
+  paper: https://doi.org/10.64898/2026.02.11.26346073

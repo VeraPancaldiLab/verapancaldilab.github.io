@@ -1,0 +1,31 @@
+---
+layout: default
+title: Projects
+heading: Projects
+---
+<section class="section">
+  <div class="tool-list">
+    {% for p in site.data.projects %}
+    <article class="tool">
+      <a class="tool-logo" href="https://github.com/{{ p.repo }}" aria-label="{{ p.name }} on GitHub" tabindex="-1">
+        {% if p.figure %}<img class="tool-figure" src="{{ '/assets/images/papers/' | append: p.figure | relative_url }}" alt="Figure from the {{ p.name }} paper" loading="lazy">
+        {% else %}<span class="tool-logo-placeholder">{% include icon.html name="code" %}</span>{% endif %}
+      </a>
+      <div class="tool-body">
+        <div class="tool-meta">
+          <span class="tool-category">{{ p.category }}</span>
+        </div>
+        <h3 class="tool-name"><a href="https://github.com/{{ p.repo }}">{{ p.name }}</a></h3>
+        <p class="tool-desc">{{ p.description }}</p>
+        <div class="tool-links">
+          <a href="https://github.com/{{ p.repo }}">{% include icon.html name="github" %} GitHub</a>
+          {% if p.site %}<a href="{{ p.site }}">{% include icon.html name="link" %} Website</a>{% endif %}
+          {% if p.paper %}<a href="{{ p.paper }}">{% include icon.html name="link" %} Paper</a>{% endif %}
+        </div>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+
+  <p class="center tool-more"><a class="button" href="https://github.com/{{ site.github }}">{% include icon.html name="github" %} All repositories on GitHub</a></p>
+</section>

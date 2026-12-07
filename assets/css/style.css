@@ -135,19 +135,11 @@ main > .section:nth-of-type(even) { background: var(--background); }
 .year-heading::after { content: ""; flex: 1; order: 2; height: 1px; background: var(--light-gray); }
 .year-count { order: 3; font-size: 13px; font-weight: 500; letter-spacing: 0; color: var(--gray); }
 
-/* Research objectives & projects */
+/* Boxes (Contact page) */
 .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
 .box { padding: 22px 24px; background: #fff; border: 1px solid var(--light-gray); border-top: 3px solid var(--primary); border-radius: 8px; text-align: left; }
 .box h4 { margin: 0 0 10px; text-align: left; }
 .box p { margin: 0; font-size: 15.5px; line-height: 1.55; text-align: left; color: #333; }
-.box .num { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; margin-bottom: 12px; border-radius: 50%; background: var(--tag-bg); border: 1px solid var(--tag-hover); font-family: var(--mono); color: var(--primary); font-size: 14px; font-weight: 500; }
-.objective h4 { font-size: 21px; }
-.project { display: flex; flex-direction: column; }
-.project p { flex: 1; color: var(--authors); margin-bottom: 14px; }
-.project h4 { margin: 4px 0 8px; font-size: 19px; line-height: 1.3; }
-.project-footer { padding-top: 12px; border-top: 1px solid var(--light-gray); font-size: 14px; font-weight: 500; }
-.project { transition: border-color .15s, box-shadow .15s, transform .15s; }
-.project:hover { border-color: var(--primary); box-shadow: 0 6px 20px rgba(0, 0, 0, .08); transform: translateY(-2px); }
 
 /* Tools: filter bar + two-column catalogue of horizontal cards */
 .tool-filter { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 30px; }
@@ -174,6 +166,7 @@ main > .section:nth-of-type(even) { background: var(--background); }
 .tool:hover { border-color: var(--primary); box-shadow: 0 6px 20px rgba(0, 0, 0, .08); transform: translateY(-2px); }
 .tool-logo { display: flex; align-items: center; justify-content: center; width: 104px; height: 104px; flex-shrink: 0; }
 .tool-logo img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 6px; }
+.tool-logo img.tool-figure { padding: 4px; background: #fff; border: 1px solid var(--light-gray); }
 .tool-logo-placeholder { display: flex; align-items: center; justify-content: center; width: 88px; height: 88px; border-radius: 16px; background: var(--tag-bg); border: 1px solid var(--tag-hover); color: var(--primary); }
 .tool-logo-placeholder .icon { width: 38px; height: 38px; }
 .tool-body { display: flex; flex-direction: column; flex: 1; min-width: 0; }
@@ -291,14 +284,6 @@ main > .section[id] { scroll-margin-top: 60px; }
 .figure img { height: auto; margin: 0 auto; padding: 14px; background: #fff; border: 1px solid var(--light-gray); border-radius: 8px; }
 .figure figcaption { margin-top: 10px; font-size: 14px; color: var(--authors); font-style: italic; }
 
-/* Project cards with leader photo */
-.project { padding: 0; overflow: hidden; border-top: 1px solid var(--light-gray); }
-.project-photo { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: center 25%; }
-.project-body { display: flex; flex-direction: column; flex: 1; padding: 18px 22px 18px; }
-
-@media (max-width: 800px) {
-}
-
 .member-field { margin-top: 3px; font-size: 14px; color: var(--authors); }
 
 /* Home: team split (text left, photos right) */
@@ -364,16 +349,45 @@ h2.left { text-align: left; }
   .year-heading { font-size: 22px; }
 }
 
-/* Research objectives: three connected axes */
-.objectives-flow { display: grid; grid-template-columns: 1fr 64px 1fr 64px 1fr; align-items: stretch; }
-.flow-arrow { display: flex; align-items: center; justify-content: center; color: var(--primary); }
-.flow-arrow svg { width: 48px; height: 26px; }
-.team-grid.cols-3 { max-width: 750px; margin: 0 auto; }
-@media (max-width: 800px) {
-  .objectives-flow { grid-template-columns: 1fr; }
-  .flow-arrow { padding: 8px 0; }
-  .flow-arrow svg { transform: rotate(90deg); }
+/* Research overview: three points side by side */
+.overview-points { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+.overview-point { padding-left: 20px; border-left: 3px solid var(--tag-hover); transition: border-color .2s; }
+.overview-point:hover { border-left-color: var(--primary); }
+.overview-point h4 { margin: 0 0 10px; text-align: left; font-size: 19px; }
+.overview-point p { margin: 0; text-align: left; font-size: 15.5px; line-height: 1.55; color: #333; }
+
+/* Research objectives: cycle diagram linked to the descriptions (assets/js/objectives.js) */
+.objectives-cycle { display: grid; grid-template-columns: minmax(280px, 380px) 1fr; gap: 40px; align-items: center; }
+.cycle-svg { width: 100%; height: auto; overflow: visible; }
+.cycle-ring { fill: none; stroke: var(--tag-hover); stroke-width: 1.5; stroke-dasharray: 3 7; transform-origin: 200px 200px; animation: cycle-spin 60s linear infinite; }
+.cycle-arc { fill: none; stroke: var(--tag-hover); stroke-width: 3; stroke-linecap: round; transition: stroke .25s; }
+.cycle-arc.lit { stroke: var(--primary); }
+.cycle-center { font: 700 13px var(--font); fill: var(--gray); letter-spacing: .06em; text-transform: uppercase; }
+.cycle-node { cursor: pointer; transform-box: fill-box; transform-origin: center; transition: transform .25s; }
+.cycle-node circle { fill: #fff; stroke: var(--primary); stroke-width: 2.5; transition: fill .25s, filter .25s; }
+.cycle-node .n-num { font: 500 13px var(--mono); fill: var(--primary); transition: fill .25s; }
+.cycle-node .n-title { font: 700 15px var(--font); fill: var(--secondary); transition: fill .25s; }
+.cycle-node.active { transform: scale(1.1); }
+.cycle-node.active circle { fill: var(--primary); filter: drop-shadow(0 0 14px rgba(0, 115, 224, .55)); }
+.cycle-node.active .n-num, .cycle-node.active .n-title { fill: #fff; }
+.objective-list { display: flex; flex-direction: column; gap: 16px; }
+.objective-item { display: grid; grid-template-columns: 46px 1fr; gap: 0 18px; padding: 20px 24px; background: #fff; border: 1px solid var(--light-gray); border-left: 4px solid var(--light-gray); border-radius: 8px; transition: border-color .25s, box-shadow .25s, transform .25s, background .25s; }
+.objective-item .num { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; background: var(--tag-bg); border: 1px solid var(--tag-hover); font: 500 14px var(--mono); color: var(--primary); transition: background .25s, color .25s; }
+.objective-item h4 { margin: 6px 0; text-align: left; font-size: 20px; }
+.objective-item p { grid-column: 2; margin: 0; font-size: 15.5px; line-height: 1.55; text-align: left; color: #333; }
+.objective-item.active { border-color: var(--primary); background: #fbfdff; box-shadow: 0 8px 24px rgba(0, 115, 224, .12); transform: translateX(4px); }
+.objective-item.active .num { background: var(--primary); color: #fff; }
+@keyframes cycle-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .cycle-ring { animation: none; }
+  .cycle-node, .objective-item { transition: none; }
 }
+@media (max-width: 900px) {
+  .overview-points { grid-template-columns: 1fr; gap: 24px; }
+  .objectives-cycle { grid-template-columns: 1fr; gap: 28px; }
+  .cycle-svg { max-width: 380px; margin: 0 auto; display: block; }
+}
+.team-grid.cols-3 { max-width: 750px; margin: 0 auto; }
 
 /* Alumni: compact cards without photos */
 .alumni-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
