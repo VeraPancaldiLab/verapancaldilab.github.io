@@ -2,7 +2,8 @@
   <h2>Partnerships &amp; funding</h2>
   <div class="partner-logos">
     {% for p in site.data.partners %}
-    <a href="{{ p.url }}" title="{{ p.name }}"><img src="{{ '/assets/images/partners/' | append: p.logo | relative_url }}" alt="{{ p.name }}" loading="lazy"></a>
+    {% capture logo %}<img src="{{ '/assets/images/partners/' | append: p.logo | relative_url }}" alt="{{ p.name }}" loading="lazy">{% endcapture %}
+    {% if p.url %}<a href="{{ p.url }}" title="{{ p.name }}">{{ logo }}</a>{% else %}<span title="{{ p.name }}">{{ logo }}</span>{% endif %}
     {% endfor %}
   </div>
 </section>

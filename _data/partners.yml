@@ -1,5 +1,6 @@
 # Partnerships & funding. Source: Cancer Research Center of Toulouse (CRCT) NetB(IO)² team page.
 # logo: image in assets/images/partners/
+# url:  partner website (optional: without it the logo is not a link)
 
 - name: Janssen Horizon
   logo: janssen-horizon.jpg
@@ -40,3 +41,9 @@
 - name: Cancéropôle Grand Sud-Ouest
   logo: canceropole-gso.jpg
   url: https://www.canceropole-gso.org/
+
+- name: COALA — Cure Oncogene-Addicted Lung Adenocarcinoma
+  logo: coala.png
+
+- name: FRAP — French Research Network Against Pancreatic Adenocarcinoma
+  logo: frap.svg

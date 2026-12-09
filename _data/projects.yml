@@ -38,3 +38,16 @@
   description: Single-cell, bulk RNA-seq and cytometry analyses showing that TNF blockade with certolizumab improves anti-PD-1 and anti-CTLA-4 combination therapy in melanoma.
   repo: VeraPancaldiLab/TICIMEL_MLNF
   paper: https://doi.org/10.64898/2026.02.11.26346073
+
+- name: Gene ages and 3D chromatin
+  category: Genome architecture
+  figure: 10-1093-nar-gkaf084.jpg
+  description: Relation between the evolutionary age of genes, their expression and the 3D structure of chromatin during differentiation and cancer.
+  repo: VeraPancaldiLab/Gene_Ages_3D_Paper
+  paper: https://doi.org/10.1093/nar/gkaf084
+
+- name: SCIE-PANC
+  category: Pancreatic cancer
+  description: Understanding and overcoming therapy resistance in pancreatic cancer through epigenomics, mechanobiology and computational modelling.
+  repo: VeraPancaldiLab/SCIE-PANC.github.io
+  site: https://verapancaldilab.github.io/SCIE-PANC.github.io/

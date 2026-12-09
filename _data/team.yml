@@ -16,7 +16,7 @@
 
 - name: Mary Poupot
   role: Permanent scientist
-  group: permanent
+  group: pi
   photo: poupot.jpg
   bio: 'Chargée de Recherches Hors Classe (CRHC) at Inserm. Her areas of scientific expertise are biochemistry,
     pharmacology and immunology applied to anticancer therapy. Her research focuses on targeting two components
@@ -95,11 +95,13 @@
   role: Bioinformatics engineer
   group: engineer
   photo: montaut.jpg
+  github: emiliemnt
 
 - name: Augustine Blanc-Boekholt
   role: Bioinformatics engineer
   group: engineer
   photo: blanc-boekholt.jpg
+  github: Augugustine
 
 - name: Owen Griere
   role: Bioinformatics engineer
